@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剧情文本检索与阅读</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-brand">
+        <h1 data-i18n="title">剧情档案库</h1>
+        <p class="subtitle" data-i18n="subtitle">文本检索 · 时间线 · 角色台词 · 证物</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang" class="btn btn-outline btn-lang" type="button">EN</button>
+        <button id="btn-load-default" class="btn btn-outline" type="button" data-i18n="loadDefault">加载默认数据</button>
+        <label class="btn btn-outline import-btn">
+          <input type="file" id="import-json" accept=".json" hidden>
+          <span data-i18n="importJson">导入 JSON</span>
+        </label>
+        <span id="data-status" class="data-status" data-i18n="dataStatus">未加载数据</span>
+      </div>
+    </header>
+
+    <div class="layout" id="main-layout">
+      <aside class="sidebar">
+        <nav class="mode-tabs">
+          <button class="tab active" data-mode="plot" data-i18n="modePlot">剧情模式</button>
+          <button class="tab" data-mode="timeline" data-i18n="modeTimeline">时间线模式</button>
+          <button class="tab" data-mode="search" data-i18n="modeSearch">检索中心</button>
+          <button class="tab" data-mode="evidence" data-i18n="modeEvidence">证物列表</button>
+        </nav>
+
+        <div id="panel-plot" class="panel">
+          <label class="field-label" data-i18n="chapter">章节</label>
+          <select id="chapter-select" class="select"></select>
+        </div>
+
+        <div id="panel-timeline" class="panel" hidden>
+          <p class="panel-hint" data-i18n="timelineHint">按故事内时间顺序浏览</p>
+          <div id="timeline-list" class="timeline-list"></div>
+        </div>
+
+        <div id="panel-search" class="panel" hidden>
+          <p class="panel-hint" data-i18n="searchHint">角色与关键词可单独或组合使用</p>
+          <div class="search-section">
+            <label class="field-label" data-i18n="characterOptional">角色（可选）</label>
+            <select id="character-select" class="select">
+              <option value="" data-i18n="allCharacters">全部角色…</option>
+            </select>
+          </div>
+          <div class="search-section">
+            <label class="field-label" data-i18n="keywordOptional">关键词（可选）</label>
+            <input type="text" id="prop-keyword" class="input" data-i18n-placeholder="keywordPlaceholder">
+          </div>
+          <button id="btn-search" class="btn btn-primary btn-block" data-i18n="search">检索</button>
+        </div>
+
+        <div id="panel-evidence" class="panel" hidden>
+          <p class="panel-hint" data-i18n="evidenceHint">本章证物记录</p>
+          <label class="field-label" data-i18n="evidenceChapter">查看章节</label>
+          <select id="evidence-chapter-select" class="select"></select>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="no-data-view" class="no-data-view" hidden>
+          <p data-i18n="noData">暂无数据</p>
+        </div>
+
+        <div id="reader-view" class="reader-view">
+          <div id="scene-header" class="scene-header"></div>
+          <div id="content-area" class="content-area"></div>
+        </div>
+
+        <div id="search-results-view" class="search-results-view" hidden>
+          <div class="results-header">
+            <h2 id="results-title" data-i18n="searchResults">检索结果</h2>
+            <button id="btn-back-reader" class="btn btn-ghost" data-i18n="backToReader">返回阅读</button>
+          </div>
+          <div id="results-list" class="results-list"></div>
+          <div id="results-pagination" class="pagination" hidden></div>
+        </div>
+
+        <div id="evidence-view" class="evidence-view" hidden>
+          <h2 class="evidence-title" data-i18n="modeEvidence">证物列表</h2>
+          <div id="evidence-list" class="evidence-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
